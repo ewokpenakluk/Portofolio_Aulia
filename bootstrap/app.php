@@ -12,7 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // The app always runs behind a TLS-terminating proxy (Vercel), which
+        // forwards plain HTTP to PHP. Trusting the forwarded headers keeps
+        // generated asset URLs on https instead of mixed content.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
