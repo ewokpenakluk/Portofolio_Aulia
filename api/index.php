@@ -8,6 +8,7 @@
  * is redirected there before the framework boots.
  */
 
+use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
@@ -23,9 +24,15 @@ foreach (['views', 'cache', 'sessions', 'logs'] as $directory) {
     }
 }
 
-// Defaults for the read-only filesystem. Values supplied by the Vercel
-// dashboard win, so any of these can still be overridden per environment.
+// Defaults for the read-only filesystem and for the portfolio's own
+// configuration. Values supplied from the Vercel dashboard win, so any of
+// these can still be overridden per environment.
 $defaults = [
+    'APP_NAME' => 'Portofolio Aulia',
+    'APP_ENV' => 'production',
+    'APP_DEBUG' => 'false',
+    'APP_LOCALE' => 'id',
+    'APP_FALLBACK_LOCALE' => 'id',
     'VIEW_COMPILED_PATH' => $tmpBase.'/views',
     'APP_CONFIG_CACHE' => $tmpBase.'/cache/config.php',
     'APP_EVENTS_CACHE' => $tmpBase.'/cache/events.php',
@@ -37,8 +44,12 @@ $defaults = [
     'CACHE_STORE' => 'array',
     'SESSION_DRIVER' => 'cookie',
     'QUEUE_CONNECTION' => 'sync',
-    'APP_DEBUG' => 'false',
-    'APP_ENV' => 'production',
+    'MAIL_MAILER' => 'smtp',
+    'MAIL_HOST' => 'smtp.gmail.com',
+    'MAIL_PORT' => '587',
+    'MAIL_USERNAME' => 'auliaputriink11@gmail.com',
+    'MAIL_FROM_ADDRESS' => 'auliaputriink11@gmail.com',
+    'MAIL_CONTACT_ADDRESS' => 'auliaputriink11@gmail.com',
 ];
 
 // Vercel injects environment variables into the process; mirror them into the
@@ -65,7 +76,7 @@ foreach ($defaults as $key => $value) {
 
 require __DIR__.'/../vendor/autoload.php';
 
-/** @var \Illuminate\Foundation\Application $app */
+/** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
 $app->handleRequest(Request::capture());
